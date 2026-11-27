@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beemo12: projects</title>
+<meta name="description" content="Beemo12 builds practical apps and tools: Spotter, an offline gym coach for Android, iPhone and the web, and Steam Hour Idler, a lightweight Windows tool written in C.">
+<meta property="og:title" content="Beemo12: projects">
+<meta property="og:description" content="Spotter, an offline gym coach app, and Steam Hour Idler, a Windows tool written in C.">
+<meta property="og:image" content="https://raw.githubusercontent.com/Beemo12/Spotter/main/docs/banner.png">
+<meta name="theme-color" content="#E9ECF1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1B33'/%3E%3Ctext x='32' y='47' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='42' text-anchor='middle' fill='%23E9ECF1'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E9ECF1; --card:#F7F8FA; --ink:#0E1B33; --muted:#4D5A70; --line:#C9D0DB;
+  --blue:#1F4FD1; --on-blue:#FFFFFF; --slate:#1B2838; --slate-2:#2A475E; --on-slate:#E6EDF5; --steam-accent:#66C0F4;
+  --gold:#E3B21E;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --paper:#0E1B33; --card:#14244A; --ink:#E9ECF1; --muted:#A7B3C8; --line:#2A3C63; --blue:#7FA2FF; --on-blue:#0A1430; color-scheme:dark; }
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* header */
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.name{font:700 26px/1 var(--display);letter-spacing:.01em;color:var(--ink);text-decoration:none}
+.nav{display:flex;gap:22px;font-size:16px}
+.nav a{color:var(--muted);text-decoration:none}
+.nav a:hover{color:var(--ink);text-decoration:underline}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center;padding:40px 0 88px}
+h1{font:700 clamp(64px,10vw,128px)/.86 var(--display);margin:0 0 28px;letter-spacing:-.005em;max-width:9ch}
+.intro{font-size:20px;max-width:34ch;color:var(--muted);margin:0 0 32px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:12px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent}
+.btn.primary{background:var(--blue);color:var(--on-blue)}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink)}
+
+/* the live phone */
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.phone{width:342px;height:704px;border-radius:52px;background:#0A0F1C;padding:12px;box-shadow:0 30px 60px -20px rgba(14,27,51,.55)}
+@media (prefers-color-scheme: dark){.phone{box-shadow:0 0 0 1px var(--line),0 30px 60px -20px rgba(0,0,0,.6)}}
+.phone iframe,.phone img{width:100%;height:100%;border:0;border-radius:41px;background:#F2F3EF;display:block;object-fit:cover;object-position:top}
+.phone-note{font-size:15px;color:var(--muted);text-align:center;max-width:30ch;margin:0}
+.phone .fallback{display:none}
+
+/* project sections */
+.project{padding:88px 0;border-top:1px solid var(--line)}
+.proj-head{display:flex;align-items:center;gap:18px;margin-bottom:20px}
+.proj-head img{width:64px;height:64px;border-radius:15px}
+h2{font:700 clamp(48px,6vw,76px)/.92 var(--display);margin:0}
+.lede{font-size:21px;max-width:44ch;margin:0 0 28px}
+.cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:start}
+h3{font:700 28px/1.1 var(--display);margin:36px 0 12px}
+h3:first-child{margin-top:0}
+ul.points{margin:0;padding-left:22px}
+ul.points li{margin:8px 0;max-width:52ch}
+.built{color:var(--muted);font-size:16px;max-width:60ch}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.shots figure{margin:0}
+.shots img{border-radius:18px;border:1px solid var(--line);aspect-ratio:390/700;object-fit:cover;object-position:top;width:100%}
+.shots figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.shots figure:nth-child(2){margin-top:36px}
+
+/* steam section */
+.steam{background:var(--slate);color:var(--on-slate);border-top:0}
+.steam a{color:var(--steam-accent)}
+.steam .lede{color:var(--on-slate)}
+.steam .built{color:#A9B8C8}
+.steam .btn.primary{background:var(--steam-accent);color:#0B1A28}
+.steam .btn.ghost{border-color:#3D5873;color:var(--on-slate)}
+.steam .btn.ghost:hover{border-color:var(--on-slate)}
+.steam-mark{width:64px;height:64px;border-radius:15px;background:var(--slate-2);display:grid;place-items:center}
+.code{background:#0F1B27;border:1px solid #2C4259;border-radius:16px;padding:20px 22px;font:15px/1.7 ui-monospace,"Cascadia Code",Consolas,monospace;color:#D7E3EF;overflow-x:auto}
+.code .c{color:#7E93A8}
+.code + .code{margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0}
+.stat{border-left:3px solid var(--steam-accent);padding:2px 0 2px 14px}
+.stat b{display:block;font:700 34px/1 var(--display)}
+.stat span{font-size:15px;color:#A9B8C8}
+
+/* skills */
+.skills{padding:88px 0;border-top:1px solid var(--line)}
+.skill-table{width:100%;border-collapse:collapse;margin-top:24px;max-width:820px}
+.skill-table th,.skill-table td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.skill-table th{font:700 24px/1.2 var(--display);width:34%}
+.skill-table td{color:var(--muted)}
+
+footer{padding:56px 0 72px;border-top:1px solid var(--line);color:var(--muted)}
+footer p{margin:0 0 8px}
+
+/* responsive */
+@media (max-width: 960px){
+  .hero{grid-template-columns:1fr;gap:48px;padding-bottom:64px}
+  .phone-wrap{align-items:flex-start}
+  .cols{grid-template-columns:1fr;gap:40px}
+}
+@media (max-width: 720px){
+  body{font-size:17px}
+  .nav{display:none}
+  .phone{width:min(300px,82vw);height:auto;aspect-ratio:342/704}
+  .phone iframe{display:none}
+  .phone .fallback{display:block}
+  .phone-wrap{align-items:center}
+  .shots{gap:8px}
+  .shots figure:nth-child(2){margin-top:20px}
+  .stats{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .stat b{font-size:28px}
+  .skill-table th{width:40%;font-size:21px}
+  .project,.skills{padding:64px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="#">Beemo12</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#spotter">Spotter</a>
+      <a href="#steam">Steam Hour Idler</a>
+      <a href="#skills">Skills</a>
+      <a href="https://github.com/Beemo12">GitHub</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <!-- Edit your headline and intro here -->
+      <h1>I build the tools I want to use.</h1>
+      <p class="intro">Hi, I'm Beemo. I make practical software for things I run into myself, like a gym coach for my phone and a lightweight tool for Steam.</p>
+      <div class="actions">
+        <a class="btn primary" href="#spotter">See my projects</a>
+        <a class="btn ghost" href="https://github.com/Beemo12">GitHub profile</a>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <iframe id="live" title="Spotter, running live" loading="lazy" data-src="https://beemo12.github.io/Spotter/"></iframe>
+        <img class="fallback" src="assets/today.jpg" alt="Spotter's home screen showing today's workout">
+      </div>
+      <p class="phone-note" id="phone-note">This is Spotter, running live. Tap around.</p>
+    </div>
+  </section>
+</div>
+
+<section class="project" id="spotter">
+  <div class="wrap">
+    <div class="proj-head">
+      <img src="assets/spotter-icon.png" alt="">
+      <h2>Spotter</h2>
+    </div>
+    <p class="lede">A gym coach for your phone. It plans your week, tells you exactly what to lift on every set, and learns what works for your body. No account, no ads, and it works offline.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/Beemo12/Spotter/releases/latest">Download for Android</a>
+      <a class="btn ghost" href="https://beemo12.github.io/Spotter/">Open the web app</a>
+      <a class="btn ghost" href="https://github.com/Beemo12/Spotter">Source code</a>
+    </div>
+
+    <div class="cols" style="margin-top:56px">
+      <div>
+        <h3>What it does</h3>
+        <ul class="points">
+          <li>Builds a weekly plan from your goal, schedule and the machines your gym has.</li>
+          <li>Gives every set its own target. When a set hits the top of its rep range, it gets heavier next time.</li>
+          <li>Guided sets with a rest timer on the lock screen.</li>
+          <li>Food tracker with a barcode scanner, plus pre-workout and caffeine tracking.</li>
+          <li>Ranks each muscle from Iron to Diamond for your body weight, age and sex.</li>
+          <li>Finds patterns in your own data, like how sleep affects your lifts.</li>
+        </ul>
+        <h3>How it's built</h3>
+        <p class="built">The whole app is one HTML file of vanilla JavaScript, about 3,200 lines with no frameworks. The Android app is a Java WebView shell and the iPhone app a Swift one. Both connect to the app through a small JavaScript bridge for notifications, backups and barcode scanning. GitHub Actions builds and signs the Android app without Gradle.</p>
+      </div>
+      <div class="shots">
+        <figure><img src="assets/workout.jpg" alt="A workout in progress with warm-up sets and a rest timer" loading="lazy"><figcaption>Guided workout</figcaption></figure>
+        <figure><img src="assets/profile.jpg" alt="Profile with level and a body map coloured by strength" loading="lazy"><figcaption>Strength map</figcaption></figure>
+        <figure><img src="assets/food.jpg" alt="Food tracker with calories, macros and water" loading="lazy"><figcaption>Food tracker</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="project steam" id="steam">
+  <div class="wrap">
+    <div class="proj-head">
+      <div class="steam-mark" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#66C0F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+      </div>
+      <h2>Steam Hour Idler</h2>
+    </div>
+    <p class="lede">A lightweight Windows tool written in C that makes Steam count playtime for your games without running them. It uses the Steam client you're already logged into, so you never enter a password.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/Beemo12/Steam-Hour-Idler/releases">Download for Windows</a>
+      <a class="btn ghost" href="https://github.com/Beemo12/Steam-Hour-Idler">Source code</a>
+    </div>
+
+    <div class="cols" style="margin-top:56px">
+      <div>
+        <h3>How it works</h3>
+        <p class="built">For every game, it starts a tiny hidden helper process that loads Steam's own library (steam_api64.dll) at runtime with that game's App ID, so Steam shows you as playing it. It finds the library in your installed games by itself, starts Steam if needed, and restarts helpers if Steam closes.</p>
+        <div class="stats">
+          <div class="stat"><b>32</b><span>games at once</span></div>
+          <div class="stat"><b>3–5 MB</b><span>RAM per game</span></div>
+          <div class="stat"><b>0%</b><span>CPU</span></div>
+        </div>
+        <h3>Built with</h3>
+        <p class="built">C and the Windows API: processes, the registry and file search. The Steamworks API is loaded at runtime with LoadLibrary and GetProcAddress.</p>
+      </div>
+      <div>
+        <div class="code"><span class="c"># games.txt: one App ID per line</span><br>730<br>440<br>570</div>
+        <div class="code"><span class="c"># or pass them directly</span><br>SteamHourIdler.exe 730 440</div>
+        <div class="code"><span class="c"># build it yourself with MinGW-w64</span><br>x86_64-w64-mingw32-gcc -O2 -s -o SteamHourIdler.exe src/idler.c -lshlwapi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <table class="skill-table">
+      <tr><th>JavaScript, HTML, CSS</th><td>Spotter: the whole app, offline storage, a service worker and installable web app</td></tr>
+      <tr><th>C</th><td>Steam Hour Idler: Windows API, child processes, loading DLLs at runtime</td></tr>
+      <tr><th>Java</th><td>Spotter for Android: WebView, notifications, exact alarms, saving to Downloads</td></tr>
+      <tr><th>Swift</th><td>Spotter for iPhone: WKWebView, a native barcode scanner, notifications</td></tr>
+      <tr><th>Python</th><td>Build tools that turn one app into Android, iPhone and web versions</td></tr>
+      <tr><th>GitHub Actions</th><td>Automatic Android builds, signed releases and GitHub Pages deploys</td></tr>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <!-- Add your email or other links here if you like -->
+    <p>Want to talk about a project? Find me on <a href="https://github.com/Beemo12">GitHub</a>.</p>
+    <p>All projects are open source under the MIT license.</p>
+  </div>
+</footer>
+
+<script>
+// Load the live Spotter app only on wide screens; phones see a screenshot instead.
+(function(){
+  var f = document.getElementById('live');
+  function load(){ if (window.matchMedia('(min-width: 721px)').matches && !f.src) f.src = f.dataset.src; }
+  load();
+  window.matchMedia('(min-width: 721px)').addEventListener('change', load);
+  if (window.matchMedia('(max-width: 720px)').matches) document.getElementById('phone-note').innerHTML = 'This is Spotter. <a href="https://beemo12.github.io/Spotter/">Open it</a> to try it.';
+})();
+</script>
+</body>
+</html>
